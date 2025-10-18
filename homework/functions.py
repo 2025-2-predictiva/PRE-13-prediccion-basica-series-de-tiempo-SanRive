@@ -9,13 +9,14 @@ from statsmodels.tsa.stattools import acf, pacf  #  type: ignore
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf  #  type: ignore
 
 
+
 def load_data():
     df = pd.read_csv("../files/input/sutter.csv")
     df = df.set_index("date")
-
     return df
-
-
+    
+    
+    
 def plot_time_series(df, yt_col="yt_true"):
     """Time series plot."""
 
@@ -44,7 +45,7 @@ def plot_time_series(df, yt_col="yt_true"):
     plt.yticks(fontsize=8)
     plt.xticks(fontsize=8)
     plt.legend()
-    plt.show()
+    plt.show()    
 
 
 def acf_pacf_plots(z):
@@ -74,15 +75,19 @@ def acf_pacf_plots(z):
     plt.show()
 
 
+
+
 def add_linear_trend_component(df):
     """Add linear trend component to the dataframe."""
     df = df.assign(trend=list(range(len(df))))
     return df
 
 
+
 def add_month_component(df):
     df = df.assign(month=df.index.str[5:7].astype(int))
     return df
+
 
 
 def train_test_split(df, x_columns, y_column):
@@ -98,6 +103,8 @@ def train_test_split(df, x_columns, y_column):
     y_test = df[y_column].iloc[-24:]
 
     return X_complete, y_complete, X_train, y_train, X_test, y_test
+
+
 
 
 def compute_evaluation_metrics(df, y_true_column="yt_true"):
@@ -132,6 +139,7 @@ def compute_evaluation_metrics(df, y_true_column="yt_true"):
     return results
 
 
+
 def save_forecasts(df):
     """Save forecasts to a csv file."""
 
@@ -153,7 +161,6 @@ def save_forecasts(df):
 
     forecasts.to_csv("../files/output/forecasts.csv", index=True)
 
-
 def save_metrics(metrics):
     """Save metrics to a csv file."""
 
@@ -167,6 +174,7 @@ def save_metrics(metrics):
         metrics = saved_metrics
 
     metrics.to_csv("../files/output/metrics.csv", index=False)
+
 
 
 def add_sin_cos_components(df):
